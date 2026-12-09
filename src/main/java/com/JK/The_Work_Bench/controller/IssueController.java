@@ -30,12 +30,16 @@ public class IssueController {
 	@Autowired
 	private UserServices userServices;
 
+	@GetMapping
+	public ResponseEntity<List<Issue>> getAllIssues() throws Exception {
+		return ResponseEntity.ok(issueServices.getAllIssues());
+	}
 	@GetMapping("/{issueId}") // which issue do we want find
 	public ResponseEntity<Issue> getIssueById(@PathVariable Long issueId) throws Exception {
 		return ResponseEntity.ok(issueServices.getIssueById(issueId));
 	}
 
-	@GetMapping
+	@GetMapping("/project/{projectId}") // all the issues in the project
 	public ResponseEntity<List<Issue>> getIssueByProjectId(@PathVariable Long projectId) throws Exception {
 		return ResponseEntity.ok(issueServices.getIssueByProjectId(projectId));
 	}
@@ -71,6 +75,7 @@ public class IssueController {
 
 		MessageResponse response = new MessageResponse();
 		response.setMessage("issue Deleted");
+		response.setIdLong(issueId);
 
 		return ResponseEntity.ok(response);
 

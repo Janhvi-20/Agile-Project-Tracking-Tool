@@ -32,6 +32,10 @@ public class IssueServicesImpl implements IssueServices {
 	}
 
 	@Override
+	public List<Issue> getAllIssues() throws Exception {
+		return issueRepository.findAll();
+	}
+	@Override
 	public List<Issue> getIssueByProjectId(Long projectId) throws Exception {
 		return issueRepository.findByProjectId(projectId);
 	}
