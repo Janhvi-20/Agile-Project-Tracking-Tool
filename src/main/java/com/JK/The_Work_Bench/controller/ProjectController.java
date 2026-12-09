@@ -109,12 +109,13 @@ public class ProjectController {
 
 	@PostMapping("/invite")
 	public ResponseEntity<MessageResponse> inviteProject(
-			@RequestBody InviteRequest req, @RequestHeader("Authorization") String jwt, @RequestBody Project project)
+			@RequestBody InviteRequest req, @RequestHeader("Authorization") String jwt)
 			throws Exception {
 		User user = userServices.findUserProfileByJwt(jwt);
 
+
 		invitationService.sendInvitation(req.getEmail(), req.getProjectId());
-		MessageResponse response = new MessageResponse("user invitattion sent");
+		MessageResponse response = new MessageResponse("user invitattion sent", req.getProjectId());
 		return new ResponseEntity<>(response, HttpStatus.OK);
 
 	}

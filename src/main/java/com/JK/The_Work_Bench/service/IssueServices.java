@@ -9,6 +9,8 @@ import com.JK.The_Work_Bench.request.IssueRequest;
 public interface IssueServices {
 	Issue getIssueById(Long issueId) throws Exception;
 
+	List<Issue> getAllIssues() throws Exception;
+
 	List<Issue> getIssueByProjectId(Long projectId) throws Exception;
 
 	Issue createIssue(IssueRequest issue, User userId) throws Exception;

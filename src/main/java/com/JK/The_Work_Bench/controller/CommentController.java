@@ -49,6 +49,7 @@ public class CommentController {
 
 		MessageResponse response = new MessageResponse();
 		response.setMessage("comment was deleted");
+		response.setIdLong(commentId);
 		return new ResponseEntity<>(response, HttpStatus.OK);
 	}
 	
